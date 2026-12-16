@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JayTracks - Daily Expenses</title>
+    <link rel="stylesheet" href="Expenses.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>🟢 JayTracks</h1>
+        <p>Daily Allowance & Expense Tracker</p>
+    </header>
+
+    <section class="card">
+        <h2>Select Date</h2>
+        <input type="date" id="selectedDate">
+        <p id="currentDate"></p>
+    </section>
+
+    <section class="card allowance-card">
+        <h2>Daily Allowance</h2>
+        <p>Enter the allowance you received on the selected date.</p>
+
+        <form id="dailyBudgetForm">
+            <input type="number" id="dailyBudgetInput"
+                placeholder="Enter allowance (₱)" min="0" step="0.01" required>
+            <button type="submit">Save Allowance</button>
+        </form>
+
+        <h2 id="budgetDisplay">₱0.00</h2>
+    </section>
+
+    <section class="summary-grid">
+        <div class="summary-card">
+            <p>Allowance</p>
+            <h2 id="summaryBudget">₱0.00</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Total Expenses</p>
+            <h2 id="expenseDisplay">₱0.00</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Today's Savings</p>
+            <h2 id="todaySavingsDisplay">₱0.00</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Remaining Balance</p>
+            <h2 id="remainingDisplay">₱0.00</h2>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Allowance Usage</h2>
+        <div class="progress-bar">
+            <div id="progressFill"></div>
+        </div>
+        <p id="budgetMessage">Enter your allowance to begin.</p>
+    </section>
+
+    <section class="card">
+        <h2>Add Expense</h2>
+
+        <form id="expenseForm">
+            <input type="text" id="expenseName"
+                placeholder="What did you buy?" required>
+
+            <select id="expenseCategory" required>
+                <option value="">Select Category</option>
+                <option value="Transportation">Transportation</option>
+                <option value="Food">Food</option>
+                <option value="School Expenses">School Expenses</option>
+                <option value="Personal / Other">Personal / Other</option>
+            </select>
+
+            <input type="number" id="expenseAmount"
+                placeholder="Amount (₱)" min="0.01" step="0.01" required>
+
+            <button type="submit">Add Expense</button>
+        </form>
+
+        <h3>Expenses for Selected Date</h3>
+        <div id="expenseList"></div>
+        <p id="emptyMessage">No expenses recorded yet.</p>
+    </section>
+
+    <section class="card">
+        <h2>Save Money</h2>
+        <p>Record how much you actually saved.</p>
+
+        <form id="savingsForm">
+            <input type="number" id="savingsAmount"
+                placeholder="Savings amount (₱)" min="0.01" step="0.01" required>
+
+            <button type="submit">Add Savings</button>
+        </form>
+
+        <div class="savings-summary">
+            <div>
+                <p>Total Accumulated Savings</p>
+                <h2 id="totalSavingsDisplay">₱0.00</h2>
+            </div>
+
+            <div>
+                <p>Days With Savings</p>
+                <h2 id="savingDaysDisplay">0</h2>
+            </div>
+        </div>
+
+        <h3>Savings for Selected Date</h3>
+        <div id="todaySavingsList"></div>
+    </section>
+
+    <section class="card">
+        <h2>Daily History</h2>
+
+        <!-- SEARCH HISTORY -->
+        <div class="history-search">
+            <input type="date" id="historySearchDate">
+            <button type="button" id="searchHistoryBtn">Search Date</button>
+            <button type="button" id="clearHistorySearch">Show All</button>
+        </div>
+
+        <p id="searchMessage"></p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Allowance</th>
+                        <th>Expenses</th>
+                        <th>Savings</th>
+                        <th>Remaining</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyList"></tbody>
+            </table>
+        </div>
+
+        <p id="emptyHistory">No history available yet.</p>
+    </section>
+
+</div>
+
+<script src="Expenses.js"></script>
+</body>
+</html>
